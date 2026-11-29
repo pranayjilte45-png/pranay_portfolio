@@ -1,0 +1,347 @@
+<title>Pranay Jilte | Computer Science Student &amp; Developer</title>
+<meta name="description" content="Portfolio of Pranay Jilte, a B.Tech Computer Science student interested in software development, AI, and creative technology.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top nav, one-column reading flow, wide hero with an at-a-glance panel,
+   then six sections (About, Education, Skills, Projects, Achievements, Contact). */
+:root {
+  --bg: #f3f6f7;
+  --surface: #ffffff;
+  --fg: #11202a;
+  --muted: #55656f;
+  --line: #d5dde1;
+  --accent: #0a7d77;
+  --accent-ink: #ffffff;
+  --accent-soft: #dcf0ee;
+  --ph: #9a5b00;
+  --font-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --font-body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d151b; --surface: #141f27; --fg: #e5edf1; --muted: #9bacb6; --line: #26343e;
+    --accent: #3cc8bd; --accent-ink: #06201e; --accent-soft: #12332f; --ph: #f0b45a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d151b; --surface: #141f27; --fg: #e5edf1; --muted: #9bacb6; --line: #26343e;
+  --accent: #3cc8bd; --accent-ink: #06201e; --accent-soft: #12332f; --ph: #f0b45a;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font: 400 1rem/1.65 var(--font-body);
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 2rem;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 10; background: var(--bg);
+}
+.wrap { max-width: 62rem; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+
+/* placeholders the owner replaces */
+.ph { color: var(--ph); border-bottom: 1px dashed var(--ph); }
+
+/* nav */
+.nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 9;
+  background: var(--bg); border-bottom: 1px solid var(--line);
+}
+.nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: .7rem; }
+.brand { font: 700 1.05rem var(--font-display); color: var(--fg); text-decoration: none; white-space: nowrap; }
+.nav ul { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; overflow-x: auto; min-width: 0; }
+.nav li a {
+  display: block; padding: .35rem .7rem; border-radius: 999px; color: var(--muted);
+  font-size: .9rem; font-weight: 500; text-decoration: none; white-space: nowrap;
+}
+.nav li a:hover { background: var(--accent-soft); color: var(--fg); }
+
+/* hero */
+.hero { padding-block: clamp(2.5rem, 7vw, 5rem) clamp(2rem, 5vw, 3.5rem); }
+.hero .wrap { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 2.5rem; align-items: end; }
+.kicker { font: 500 .8rem var(--font-mono); letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 1rem; }
+h1 { font: 700 clamp(2.4rem, 7vw, 4.4rem)/1.02 var(--font-display); letter-spacing: -.02em; margin: 0 0 1.2rem; text-wrap: balance; }
+.lede { font-size: 1.15rem; color: var(--muted); max-width: 36rem; margin: 0 0 1.8rem; }
+.actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+.btn {
+  display: inline-block; padding: .7rem 1.2rem; border-radius: 8px; font-weight: 600;
+  text-decoration: none; border: 1.5px solid var(--accent);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); }
+.btn.ghost { color: var(--accent); }
+.btn:hover { filter: brightness(1.08); }
+.glance { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.25rem 1.4rem; margin: 0; }
+.glance div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: .75rem; padding-block: .55rem; border-bottom: 1px solid var(--line); }
+.glance div:last-child { border-bottom: 0; }
+.glance dt { font: 500 .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); padding-top: .2rem; }
+.glance dd { margin: 0; overflow-wrap: anywhere; }
+
+/* sections */
+section.block { padding-block: clamp(2.2rem, 5vw, 3.5rem); border-top: 1px solid var(--line); }
+.sec-head { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2rem; }
+h2 { font: 700 1.6rem/1.15 var(--font-display); letter-spacing: -.01em; margin: 0; }
+.sec-body { min-width: 0; }
+.sec-body > p:first-child { margin-top: 0; }
+.sec-body p { max-width: 42rem; }
+
+/* education */
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.1rem; }
+.timeline li {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 1.1rem 1.3rem; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.5rem;
+}
+.timeline h3 { margin: 0; font: 600 1.08rem var(--font-body); }
+.timeline .when { font: 500 .85rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+.timeline .where, .timeline .note { margin: 0; color: var(--muted); grid-column: 1 / -1; }
+
+/* skills */
+.skill-groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1.1rem; }
+.skill-group { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; min-width: 0; }
+.skill-group h3 { margin: 0 0 .8rem; font: 500 .8rem var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--muted); }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.chips li { padding: .25rem .7rem; border-radius: 999px; background: var(--accent-soft); color: var(--fg); font-size: .92rem; }
+.legend { margin: 1rem 0 0; color: var(--muted); font-size: .9rem; }
+
+/* projects */
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); gap: 1.1rem; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 1.3rem; display: flex; flex-direction: column; gap: .7rem; min-width: 0; }
+.card .tag { font: 500 .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .07em; color: var(--accent); }
+.card h3 { margin: 0; font: 700 1.2rem/1.2 var(--font-display); }
+.card p { margin: 0; color: var(--muted); }
+.card .stack { margin-top: auto; font: 400 .82rem var(--font-mono); color: var(--muted); }
+.card a { font-weight: 600; }
+
+/* achievements */
+.ach { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.ach li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .2rem 1.5rem; padding-block: .95rem; border-bottom: 1px solid var(--line); }
+.ach li:first-child { border-top: 1px solid var(--line); }
+.ach strong { font-weight: 600; }
+.ach .sub { color: var(--muted); grid-column: 1 / -1; font-size: .95rem; }
+.ach .when { font: 500 .85rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+
+/* contact */
+.contact-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; max-width: 36rem; }
+.contact-list li { display: grid; grid-template-columns: 6rem minmax(0, 1fr) auto; gap: .75rem; align-items: center; padding-block: .6rem; border-bottom: 1px solid var(--line); }
+.contact-list .label { font: 500 .75rem var(--font-mono); text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.contact-list .val { overflow-wrap: anywhere; user-select: all; }
+.copy { font: 500 .8rem var(--font-body); background: transparent; color: var(--accent); border: 1px solid var(--line); border-radius: 6px; padding: .25rem .7rem; cursor: pointer; }
+.copy:hover { background: var(--accent-soft); }
+
+footer { padding-block: 2rem 0; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+footer p { margin: 0; }
+
+@media (max-width: 760px) {
+  .hero .wrap { grid-template-columns: minmax(0, 1fr); align-items: start; }
+  .sec-head { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
+  .timeline li, .ach li { grid-template-columns: minmax(0, 1fr); }
+  .timeline .when, .ach .when { white-space: normal; }
+  .contact-list li { grid-template-columns: minmax(0, 1fr) auto; }
+  .contact-list .label { grid-column: 1 / -1; }
+  .nav .wrap { flex-direction: column; align-items: flex-start; gap: .3rem; }
+  .nav ul { max-width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Pranay Jilte</a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <p class="kicker">B.Tech Computer Science · Zeal College of Engineering and Research</p>
+        <h1>Hi, I'm Pranay Jilte.</h1>
+        <p class="lede">I'm a B.Tech Computer Science student, aspiring software developer, and creative video editor. I enjoy building practical projects, exploring AI, and turning ideas into useful digital experiences.</p>
+        <div class="actions">
+          <a class="btn primary" href="#projects">See my projects</a>
+          <a class="btn ghost" href="#contact">Get in touch</a>
+        </div>
+      </div>
+      <dl class="glance">
+        <div><dt>Based in</dt><dd>Pune, Maharashtra</dd></div>
+        <div><dt>Studying</dt><dd>B.Tech CS, 2nd year</dd></div>
+        <div><dt>Focus</dt><dd>Software Development · AI · Web</dd></div>
+        <div><dt>Open to</dt><dd>Internships</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="block" id="about">
+    <div class="wrap sec-head">
+      <h2>About me</h2>
+      <div class="sec-body">
+        <p>I'm a second-year B.Tech Computer Science student at Zeal College of Engineering and Research, Pune, with a CGPA of 8.87. I’m building my foundation in programming, data structures, and web development while exploring how AI can solve real-world problems.</p>
+        <p>My current interests include software development, AI-powered applications, and creating responsive websites. I’m looking for opportunities to learn from experienced teams, contribute to meaningful projects, and grow into an industry-ready engineer.</p>
+        <p>Outside academics, I enjoy video editing and content creation. I have also contributed to college events as part of the media team.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="education">
+    <div class="wrap sec-head">
+      <h2>Education</h2>
+      <div class="sec-body">
+        <ol class="timeline">
+          <li>
+            <h3>B.Tech in Computer Science</h3>
+            <span class="when">2025 – Present</span>
+            <p class="where">Zeal College of Engineering and Research, Narhe, Pune</p>
+            <p class="note">CGPA: 8.87 / 10 · B.Tech Computer Science</p>
+          </li>
+          <li>
+            <h3>Class XII</h3>
+            <span class="when">Completed</span>
+            <p class="where">MSSM Junior College, Chincholi, Chandrapur</p>
+            <p class="note">Score: 74%</p>
+          </li>
+          <li>
+            <h3>Class X, CBSE</h3>
+            <span class="when">Completed</span>
+            <p class="where">St. Paul School, Bamni, Ballarpur, Chandrapur</p>
+            <p class="note">Score: 82%</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="skills">
+    <div class="wrap sec-head">
+      <h2>Skills</h2>
+      <div class="sec-body">
+        <div class="skill-groups">
+          <div class="skill-group">
+            <h3>Languages</h3>
+            <ul class="chips"><li>C</li><li>C++</li><li>Java (Beginner)</li><li>JavaScript</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Web</h3>
+            <ul class="chips"><li>HTML</li><li>CSS</li><li>PHP</li><li>Responsive Web Design</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Tools</h3>
+            <ul class="chips"><li>Git &amp; GitHub</li><li>VS Code</li><li>XAMPP</li><li>MySQL</li><li>CapCut</li></ul>
+          </div>
+          <div class="skill-group">
+            <h3>Core strengths</h3>
+            <ul class="chips"><li>Team Collaboration</li><li>Creative Editing</li><li>Event Media Support</li><li>Problem Solving</li></ul>
+          </div>
+        </div>
+        <p class="legend">Skills reflect my current learning and project experience. I’m continuously improving my programming and development skills.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects">
+    <div class="wrap sec-head">
+      <h2>Projects and internships</h2>
+      <div class="sec-body">
+        <div class="cards">
+          <article class="card">
+            <span class="tag">AI · In Progress</span>
+            <h3>AI Crop Disease Detection</h3>
+            <p>An AI-focused web application concept that lets users upload or capture a crop image and receive information about the crop and possible diseases. The goal is to make crop-health information more accessible to users across India.</p>
+            <span class="stack">Web Development · AI / Image Detection</span>
+          </article>
+          <article class="card">
+            <span class="tag">Team Project</span>
+            <h3>SmartFood / FoodBridge</h3>
+            <p>A food-donation platform concept connecting food donors with NGOs. The workflow supports food listings and request, pickup, and completion status updates. I contributed to the donor-side development in a team project.</p>
+            <span class="stack">HTML · CSS · JavaScript · PHP · MySQL · XAMPP</span>
+          </article>
+          <article class="card">
+            <span class="tag">Personal Portfolio</span>
+            <h3>Responsive Portfolio Website</h3>
+            <p>A personal website to present my education, technical skills, projects, achievements, and professional links in one place.</p>
+            <span class="stack">HTML · CSS · JavaScript</span>
+            <a href="https://github.com/pranayjilte45-png" target="_blank" rel="noopener">Visit my GitHub profile →</a>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="achievements">
+    <div class="wrap sec-head">
+      <h2>Certifications and achievements</h2>
+      <div class="sec-body">
+        <ul class="ach">
+          <li><strong>AWS Student Builder Group — Selected Member</strong><span class="when">2026</span><span class="sub">Selected to be part of the AWS Student Builder Group.</span></li>
+          <li><strong>Microsoft Learn — Introduction to AI Concepts</strong><span class="when">2026</span><span class="sub">Learning badge covering Generative AI, NLP, Computer Vision, Speech AI, Information Extraction, and Responsible AI.</span></li>
+          <li><strong>Be10x — AI Tools Workshop</strong><span class="when">2026</span><span class="sub">Completed an introductory workshop focused on AI tools.</span></li>
+          <li><strong>College Induction Event — Media Team Volunteer</strong><span class="when">2026</span><span class="sub">Contributed to media and reel creation for an induction event involving 350+ new students. One event reel reached approximately 9,000 views.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap sec-head">
+      <h2>Contact</h2>
+      <div class="sec-body">
+        <p>I’m open to connecting about internships, software projects, AI, and creative collaborations.</p>
+        <ul class="contact-list">
+          <li><span class="label">LinkedIn</span><span class="val" id="c-li"><a href="https://linkedin.com/in/pranay-jilte-17723421b" target="_blank" rel="noopener">linkedin.com/in/pranay-jilte-17723421b</a></span><button class="copy" type="button" data-target="c-li">Copy</button></li>
+          <li><span class="label">GitHub</span><span class="val" id="c-gh"><a href="https://github.com/pranayjilte45-png" target="_blank" rel="noopener">github.com/pranayjilte45-png</a></span><button class="copy" type="button" data-target="c-gh">Copy</button></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap"><p>&copy; <span id="yr">2026</span> Pranay Jilte. Built with curiosity, code, and creativity.</p></div>
+</footer>
+
+<script>
+(function () {
+  var y = document.getElementById("yr");
+  if (y) y.textContent = new Date().getFullYear();
+  document.querySelectorAll(".copy").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var el = document.getElementById(btn.getAttribute("data-target"));
+      if (!el) return;
+      var text = el.textContent.trim();
+      var done = function () {
+        btn.textContent = "Copied";
+        setTimeout(function () { btn.textContent = "Copy"; }, 1500);
+      };
+      var fallback = function () {
+        var r = document.createRange();
+        r.selectNodeContents(el);
+        var s = window.getSelection();
+        s.removeAllRanges();
+        s.addRange(r);
+      };
+      try {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } catch (e) { fallback(); }
+    });
+  });
+})();
+</script>
